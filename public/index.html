@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAILY MART | Everyday Shopping</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Announcement -->
+    <div class="announcement">
+        Free delivery on orders above ₹999!
+    </div>
+
+
+<!-- Navbar -->
+<header class="navbar">
+    <a href="#" class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        DAILY MART
+    </a>
+
+    <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Shop</a>
+        <a href="#bestsellers">Best Sellers</a>
+        <a href="#myOrders" id="myOrdersLink">My Orders</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button aria-label="Search" type="button">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button aria-label="Account" id="accountBtn" type="button">
+    <i class="fa-regular fa-user"></i>
+</button>
+
+<div class="account-dropdown" id="accountDropdown" hidden>
+    <div class="account-dropdown-header">
+        <h3 id="dropdownUserName">Hello!</h3>
+        <p id="dropdownUserEmail"></p>
+    </div>
+
+    <button type="button" id="myAccountBtn">
+        <i class="fa-regular fa-user"></i>
+        My Account
+    </button>
+
+    <button type="button" id="dropdownOrdersBtn">
+        <i class="fa-solid fa-box"></i>
+        My Orders
+    </button>
+
+    <hr>
+
+    <button type="button" id="dropdownLogoutBtn" class="logout-option">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </button>
+</div>
+
+
+        <button class="cart-btn" id="openCart" aria-label="Shopping cart" type="button">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+
+
+<!-- SHOPPING CART PANEL -->
+<div class="cart-overlay" id="cartOverlay">
+
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            <h2>Your Shopping Bag</h2>
+
+            <button id="closeCart" type="button" aria-label="Close cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your bag is waiting for something lovely!</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <strong id="cartTotal">₹0</strong>
+            </div>
+
+            <button id="checkoutBtn" type="button">
+                Proceed to Checkout
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">WELCOME TO DAILY MART</span>
+                <h1>Everyday Finds.<br><span>Everyday Joy.</span></h1>
+                <p>Discover products you'll love, handpicked for your everyday lifestyle.</p>
+                <a href="#products" class="primary-btn">
+                    Explore Collection <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000" alt="Fresh shopping collection">
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section" id="categories">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">EXPLORE MORE</span>
+                    <h2>Shop by Category</h2>
+                </div>
+                <p>Find something special for every part of your life.</p>
+            </div>
+
+            <div class="category-grid">
+                <a href="#products" class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-shirt"></i></div>
+                    <h3>Fashion</h3>
+                    <span>Explore Collection</span>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-spa"></i></div>
+                    <h3>Beauty</h3>
+                    <span>Explore Collection</span>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-couch"></i></div>
+                    <h3>Home Decor</h3>
+                    <span>Explore Collection</span>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Accessories</h3>
+                    <span>Explore Collection</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="section products-section" id="products">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">HANDPICKED FOR YOU</span>
+                    <h2>Featured Products</h2>
+                </div>
+                <a href="#products" class="text-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+
+            <!-- PRODUCT SEARCH & FILTER -->
+<div class="product-filters">
+
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+            type="text"
+            id="productSearch"
+            placeholder="Search products..."
+        >
+    </div>
+
+    <select id="categoryFilter">
+    <option value="all">All Categories</option>
+</select>
+
+<select id="sortFilter">
+    <option value="default">Sort By</option>
+    <option value="price-low">Price: Low to High</option>
+    <option value="price-high">Price: High to Low</option>
+    <option value="name-asc">Name: A to Z</option>
+    <option value="name-desc">Name: Z to A</option>
+</select>
+
+</div>
+
+            <div class="product-grid" id="productGrid">
+                <div class="loading">Loading products...</div>
+            </div>
+        </section>
+
+        <!-- PRODUCT DETAILS MODAL -->
+<div class="product-details-overlay" id="productDetailsOverlay">
+
+    <div class="product-details-modal">
+
+        <button type="button" id="closeProductDetails">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="product-details-content">
+
+            <div class="product-details-image">
+                <img id="detailProductImage" src="" alt="Product">
+            </div>
+
+            <div class="product-details-info">
+
+                <span id="detailProductCategory"></span>
+
+                <h2 id="detailProductName">Product Name</h2>
+
+                <p id="detailProductDescription"></p>
+
+                <h3 id="detailProductPrice">₹0</h3>
+
+                <p id="detailProductStock"></p>
+
+                <button type="button" id="detailAddToCart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- Best Sellers -->
+        <section class="bestseller-banner" id="bestsellers">
+            <div>
+                <span class="eyebrow">CUSTOMER FAVOURITES</span>
+                <h2>Good Things.<br>Great Prices.</h2>
+                <p>Discover everyday essentials worth coming back for.</p>
+                <a href="#products" class="primary-btn">Shop Now</a>
+            </div>
+            <div class="banner-icon">
+                <i class="fa-solid fa-basket-shopping"></i>
+            </div>
+        </section>
+
+    </main>
+
+<!-- MY ORDERS SECTION -->
+<section class="my-orders-section" id="myOrders">
+
+    <div class="section-heading">
+        <span class="section-tag">YOUR SHOPPING JOURNEY</span>
+        <h2>My Orders</h2>
+        <p>Track and manage your recent purchases.</p>
+    </div>
+
+    <div id="ordersContainer">
+        <p class="orders-message">Your orders will appear here.</p>
+    </div>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section class="admin-section" id="adminDashboard">
+
+    <div class="section-heading">
+        <span class="section-tag">STORE MANAGEMENT</span>
+        <h2>Admin Dashboard</h2>
+        <p>Manage your store, products and customer orders.</p>
+    </div>
+
+
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <span>Total Products</span>
+            <h3 id="adminTotalProducts">0</h3>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>Total Orders</span>
+            <h3 id="adminTotalOrders">0</h3>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>Total Users</span>
+            <h3 id="adminTotalUsers">0</h3>
+        </div>
+
+    </div>
+
+
+
+    <!-- PRODUCT MANAGEMENT -->
+    <div class="admin-products">
+
+        <div class="admin-heading">
+            <h2>Manage Products</h2>
+        </div>
+
+        <form id="adminProductForm" class="admin-product-form">
+
+            <input type="hidden" id="editProductId">
+
+            <input
+                type="text"
+                id="adminProductName"
+                placeholder="Product Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="adminProductCategory"
+                placeholder="Category"
+                required
+            >
+
+            <textarea
+                id="adminProductDescription"
+                placeholder="Product Description"
+            ></textarea>
+
+            <input
+                type="number"
+                id="adminProductPrice"
+                placeholder="Price (₹)"
+                min="1"
+                step="0.01"
+                required
+            >
+
+            <input
+                type="text"
+                id="adminProductImage"
+                placeholder="Product Image URL"
+            >
+
+            <input
+                type="number"
+                id="adminProductStock"
+                placeholder="Stock Quantity"
+                min="0"
+                required
+            >
+
+            <button type="submit" id="saveProductBtn">
+                Add Product
+            </button>
+
+            <button type="button" id="cancelProductEdit" style="display:none;">
+                Cancel Edit
+            </button>
+
+        </form>
+
+        <div id="adminProductMessage"></div>
+
+        <div id="adminProductsContainer">
+            <p>Products will appear here.</p>
+        </div>
+
+    </div>
+
+
+    <!-- ORDER MANAGEMENT -->
+    <div class="admin-orders">
+
+        <div class="admin-heading">
+            <h2>Manage Orders</h2>
+            <button type="button" id="refreshAdminOrders">
+                Refresh Orders
+            </button>
+        </div>
+
+        <div id="adminOrdersContainer">
+            <p>Orders will appear here.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-leaf"></i> DAILY MART
+            </a>
+            <p>Your everyday shopping destination.</p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 DAILY MART. All rights reserved.</p>
+            <p>Everyday Finds. Everyday Joy.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+
+<!-- CHECKOUT SECTION -->
+<div class="checkout-overlay" id="checkoutOverlay">
+
+    <div class="checkout-panel">
+
+        <div class="checkout-header">
+            <h2>Complete Your Order</h2>
+
+            <button id="closeCheckout" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="checkoutForm">
+
+            <h3>Delivery Details</h3>
+
+            <label for="customerName">Full Name</label>
+            <input type="text" id="customerName"
+                placeholder="Enter your full name" required>
+
+            <label for="customerPhone">Phone Number</label>
+            <input type="tel" id="customerPhone"
+                placeholder="Enter your phone number"
+                pattern="[0-9]{10}" maxlength="10" required>
+
+            <label for="customerAddress">Delivery Address</label>
+            <textarea id="customerAddress"
+                placeholder="House number, street, city, pincode"
+                rows="4" required></textarea>
+
+            <div class="checkout-summary">
+                <span>Order Total</span>
+                <strong id="checkoutTotal">₹0</strong>
+            </div>
+
+            <button type="submit" id="placeOrderBtn">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- AUTH MODAL -->
+<div class="auth-overlay" id="authOverlay">
+
+    <div class="auth-box">
+
+        <button type="button" id="closeAuth" class="close-auth">
+            &times;
+        </button>
+
+        <div class="auth-header">
+            <h2 id="authTitle">Welcome Back!</h2>
+            <p id="authSubtitle">Login to your DAILY MART account</p>
+        </div>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email Address"
+                required
+            >
+
+            <div class="password-field">
+    <input
+        type="password"
+        id="loginPassword"
+        placeholder="Password"
+        required
+    >
+    <button type="button" onclick="togglePassword('loginPassword', this)">
+        Show
+    </button>
+</div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <form id="registerForm" style="display:none;">
+
+    <input
+        type="text"
+        id="registerName"
+        placeholder="Full Name"
+        required
+    >
+
+    <input
+        type="email"
+        id="registerEmail"
+        placeholder="Email Address"
+        required
+    >
+
+    <!-- PASSWORD -->
+    <div class="password-field">
+        <input
+            type="password"
+            id="registerPassword"
+            placeholder="Password"
+            required
+        >
+        <button
+            type="button"
+            onclick="togglePassword('registerPassword', this)"
+        >
+            Show
+        </button>
+    </div>
+
+    <!-- CONFIRM PASSWORD -->
+    <div class="password-field">
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm Password"
+            required
+        >
+        <button
+            type="button"
+            onclick="togglePassword('confirmPassword', this)"
+        >
+            Show
+        </button>
+    </div>
+
+    <button type="submit">Create Account</button>
+
+</form>
+
+        <p id="authMessage"></p>
+
+        <p class="auth-switch">
+            <span id="authSwitchText">Don't have an account?</span>
+            <button type="button" id="switchAuth">Register</button>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
